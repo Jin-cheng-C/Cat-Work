@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{--a:#7461f6;--b:#ff936a;--ink:#23263e;--accent:color-mix(in srgb,var(--a) 57%,#191538);--wash:color-mix(in srgb,var(--a) 12%,white);margin:0;color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;background:#f5f6ff}
 body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 5% 18%,color-mix(in srgb,var(--a) 32%,transparent),transparent 50%),radial-gradient(ellipse at 92% 27%,color-mix(in srgb,var(--b) 36%,transparent),transparent 49%),radial-gradient(ellipse at 62% 104%,color-mix(in srgb,var(--a) 23%,transparent),transparent 58%)}
 .wave{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-main{width:min(1220px,92%);margin:auto;padding:26px 0 60px}
+main{width:min(1680px,95%);margin:auto;padding:26px 0 60px}
 header,.row,button,.tools,.seg,.name,.line,.actions{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between;flex-wrap:wrap}
 h1,h2,h3,p{margin:0}h1{font-size:22px;letter-spacing:1px}h2{font-size:21px}h3{font-size:15px;font-weight:600}
 svg{width:18px;height:18px;flex:none;vertical-align:middle}
@@ -85,6 +85,46 @@ input[type=date]::-webkit-datetime-edit-fields-wrapper{pointer-events:none}
 #calendar .bottom{border-top:1px solid #77779920;padding-top:6px;color:var(--accent)}
 #calendar select{height:33px;padding:0 8px;gap:5px}
 @media(max-width:420px){input[type=date]{font-size:12px;padding-left:4px;background-position:right 4px center;padding-right:20px}}
+.projectDot{width:11px;height:11px;flex:none;border-radius:50%;box-shadow:0 0 0 1px #19142514}
+.pill{height:33px;border:1px solid color-mix(in srgb,var(--c) 66%,#49425c);color:color-mix(in srgb,var(--c) 39%,#151528);background:color-mix(in srgb,var(--c) 19%,white);font-weight:600}
+.filter{justify-content:space-between;min-width:115px}
+.filter:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
+.filter.filtered,.filter:has(+ :popover-open){background:var(--wash);border-color:var(--accent)}
+.choices{position:fixed;inset:auto;margin:0;width:164px;max-height:90dvh;padding:6px;border:1px solid white;border-radius:16px;background:linear-gradient(130deg,#fffffff7,var(--wash));backdrop-filter:blur(22px);color:var(--ink);box-shadow:0 10px 30px #30265628}
+.choices label{display:flex;align-items:center;gap:10px;cursor:pointer;border-radius:10px;padding:8px 12px;margin:2px 0}
+.choices label:first-child{font-weight:600;margin-bottom:6px}
+.choices input{height:16px;width:16px;margin:0;accent-color:var(--accent);cursor:pointer}
+.choices label:has(:checked){background:color-mix(in srgb,var(--a) 23%,white)}
+.choices label:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+td:first-child{width:36%}
+@media(min-width:1051px){.search input{width:clamp(190px,17vw,300px)}}
+@media(max-width:700px){.filter{min-width:0;padding:0 9px}}
+th .columnFilter{background:transparent;border:0;min-width:0;height:auto;padding:0;gap:10px;font:inherit;font-weight:600;border-radius:6px}
+th .columnFilter.filtered,th .columnFilter:hover{color:var(--accent);box-shadow:0 0 0 5px var(--wash);background:var(--wash);transform:none}
+select::picker(select){position-area:bottom span-right;position-try-fallbacks:none;max-height:min(260px,100%);overflow-y:auto;justify-self:start;align-self:start}
+.choices{overflow-y:auto;overscroll-behavior:contain}
+#statusMenu{width:min(236px,94vw)}
+.orderRow{display:flex;align-items:center;gap:4px}
+.orderRow label{flex:1;margin:2px 0!important;font-weight:400!important}
+.orderRow button{width:32px;height:32px;padding:0;border-radius:10px;color:var(--accent)}
+.orderRow button:disabled{opacity:.27;cursor:default;transform:none}
+.orderRow small{width:68px;text-align:center}
+#orderMode{width:100%;height:32px;font-size:13px;background:var(--wash);color:var(--accent);margin-bottom:4px}
+
+
+tbody tr.finished{background:#87889a07;color:#747789}
+.finished .name span{font-weight:500}
+.finished .projectDot{opacity:.48;filter:saturate(.5)}
+.finished .pill{background:#ffffff45;color:#797b89;border-color:#9b9cac85;font-weight:500}
+.finished .icon{color:#9395a5}
+.finished .pill:hover,.finished .icon:hover{color:var(--ink);border-color:var(--accent)}
+.choices label:has(:checked),select option:checked,select option:hover,select option:focus-visible,#orderMode{background:transparent}
+#orderMode{border:none;border-bottom:1px solid #77779925;border-radius:0}
+.orderRow{position:relative}
+.orderRow button,.orderRow button:hover{background:transparent;border:none;box-shadow:none;transform:none;cursor:grab;touch-action:none;color:#70758a;user-select:none}
+.orderRow button:hover{color:var(--accent)}
+.orderRow.moving{z-index:2;border-radius:12px;background:white;box-shadow:0 4px 16px #34304a25}
+.orderRow.moving button{cursor:grabbing}
 </style>
 <body>
 <svg class="wave" viewBox="0 0 1400 900" preserveAspectRatio="none"><defs><linearGradient id="silk" x2=".2" y2="1"><stop stop-color="white" stop-opacity=".58"/><stop offset=".55" stop-color="white" stop-opacity="0"/></linearGradient></defs><path d="M-50 270 Q350 640 815 270 T1510 160 V920 H-50Z" fill="url(#silk)" stroke="#ffffff70"/><path d="M-50 470 Q500 800 1010 375 T1510 250 V920 H-50Z" fill="url(#silk)" stroke="#ffffff85"/></svg>
@@ -105,8 +145,8 @@ input[type=date]::-webkit-datetime-edit-fields-wrapper{pointer-events:none}
 <div class="big" id="total"></div><div id="split"></div></article>
 <article><div class="line"><i class="symbol" data-i="check"></i><h3>需求完成率</h3></div><div id="completion" class="row"></div></article>
 <article><div class="line"><i class="symbol" data-i="chart"></i><h3>状态分布</h3></div><div id="bars"></div></article></div>
-<section><div class="row toolbar"><div class="line"><h2>项目列表</h2><small id="amount"></small></div><div class="tools"><div class="search" data-i="search"><input type="search" id="query" placeholder="搜索项目名" aria-label="搜索项目名"></div><select id="owner" aria-label="筛选需求方"></select><select id="status" aria-label="筛选状态"></select><button class="primary" id="add" data-i="plus">新建项目</button></div></div>
-<div class="scroll"><table><thead><tr><th>项目名</th><th>需求方</th><th>需求状态</th><th aria-sort="none"><button class="sort" data-sort="start">开始时间<svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M2 8L8 1L14 8Z"/><path d="M2 10L8 17L14 10Z"/></svg></button></th><th aria-sort="none"><button class="sort" data-sort="end">完成时间<svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M2 8L8 1L14 8Z"/><path d="M2 10L8 17L14 10Z"/></svg></button></th><th>操作</th></tr></thead><tbody></tbody></table></div><div class="empty" id="empty"></div><footer><span>按开始时间统计 · 保存在本机浏览器</span><div class="line" id="pager"></div></footer></section>
+<section><div class="row toolbar"><div class="line"><h2>项目列表</h2><small id="amount"></small></div><div class="tools"><div class="search" data-i="search"><input type="search" id="query" placeholder="搜索项目名" aria-label="搜索项目名"></div><button class="filter" id="owner" popovertarget="ownerMenu"></button><div class="choices" popover id="ownerMenu"></div><button class="filter" id="status" popovertarget="statusMenu"></button><div class="choices" popover id="statusMenu"></div><button class="primary" id="add" data-i="plus">新建项目</button></div></div>
+<div class="scroll"><table><thead><tr><th>项目名</th><th><button class="filter columnFilter" id="ownerHead" popovertarget="ownerMenu">需求方</button></th><th><button class="filter columnFilter" id="statusHead" popovertarget="statusMenu">需求状态</button></th><th aria-sort="none"><button class="sort" data-sort="start">开始时间<svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M2 8L8 1L14 8Z"/><path d="M2 10L8 17L14 10Z"/></svg></button></th><th aria-sort="none"><button class="sort" data-sort="end">完成时间<svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M2 8L8 1L14 8Z"/><path d="M2 10L8 17L14 10Z"/></svg></button></th><th>操作</th></tr></thead><tbody></tbody></table></div><div class="empty" id="empty"></div><footer><span>按开始时间统计 · 保存在本机浏览器</span><div class="line" id="pager"></div></footer></section>
 </main>
 <dialog id="editor"><form id="form"><h2 id="heading"></h2><label>项目名<input id="project" required maxlength="150" placeholder="输入项目名称"></label><div class="pair"><label>需求方<select id="party"></select></label><label>需求状态<select id="stage"></select></label></div><div class="pair" style="margin-top:17px"><label>开始时间<input type="date" required id="start"></label><label>完成时间<input type="date" id="end"></label></div><div class="actions"><button type="button" id="remove" class="danger">删除项目</button><button type="button" data-close>取消</button><button class="primary">保存项目</button></div></form></dialog>
 <dialog id="popup"><div class="row"><h2 id="title"></h2><button class="icon" data-close data-i="close" title="关闭"></button></div><div id="content"></div></dialog>
@@ -116,10 +156,60 @@ const paths={pie:'M10 3a9 9 0 1 0 11 11H10zM14 2v8h8a9 9 0 0 0-8-8z',layers:'M2 
 const icon=k=>`<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[k]}"/></svg>`
 document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.i)))
 document.querySelectorAll('[data-close]').forEach(e=>e.onclick=()=>e.closest('dialog').close())
-const parties=['跨境','国内策划'], stages=['进行中','待提交','待审核','待反馈','已完成'],partyColors=['var(--a)','var(--party-b)'],colors=['color-mix(in srgb,#16b364 86%,var(--a))','var(--party-b)','color-mix(in srgb,var(--a) 45%,var(--party-b))','var(--a)','var(--accent)']
+const parties=['跨境','国内策划'], stages=['进行中','待提交','待审核','待反馈','修改中','已完成'],partyColors=['var(--a)','var(--party-b)'],colors=['color-mix(in srgb,#16b364 86%,var(--a))','var(--party-b)','color-mix(in srgb,var(--a) 45%,var(--party-b))','var(--a)','color-mix(in srgb,#ed8612 78%,var(--a))','var(--accent)']
 const opts=(arr,v)=>arr.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')
-id('owner').innerHTML=opts(['全部需求方',...parties])
-id('status').innerHTML=opts(['全部状态',...stages])
+function makeRoom(el,h){
+ const delta=Math.ceil(el.getBoundingClientRect().bottom+Math.min(h,innerHeight*.65)+14-innerHeight)
+ if(delta>0&&!el.closest('dialog')){
+  const pad=Math.max(0,delta+scrollY+innerHeight-document.documentElement.scrollHeight)
+  if(pad)document.body.style.paddingBottom=(parseFloat(document.body.style.paddingBottom||0)+pad)+'px'
+  window.scrollBy(0,delta)
+ }
+}
+document.addEventListener('pointerdown',e=>{
+ const el=e.target.closest('select.pill')
+ if(el)makeRoom(el,260)
+},true)
+window.addEventListener('scroll',()=>{
+ if(document.body.style.paddingBottom&&scrollY+innerHeight<=document.querySelector('main').offsetHeight)document.body.style.paddingBottom=''
+})
+function filterMenu(key,title,values){
+ const chosen=new Set(values),btn=id(key),menu=id(key+'Menu')
+ const head=id(key+'Head')
+ let trigger=btn
+ for(const el of [btn,head])el.addEventListener('click',()=>{trigger=el;makeRoom(el,values.length*42+100)})
+ menu.setAttribute('aria-label',head.textContent)
+ const boxes=['全选',...values].map((name,i)=>{
+  const label=document.createElement('label'),box=document.createElement('input')
+  box.type='checkbox';label.append(box,name);menu.append(label)
+  box.onchange=()=>{
+   for(const value of i?[name]:values)box.checked?chosen.add(value):chosen.delete(value)
+   sync();refresh()
+  }
+  return box
+ })
+ function sync(){
+  const n=chosen.size
+  boxes[0].indeterminate=n>0&&n<values.length
+  boxes.forEach((box,i)=>box.checked=i?chosen.has(values[i-1]):n===values.length)
+  btn.textContent=n===values.length?'全部'+title:n===1?[...chosen][0]:title+' ('+n+')'
+  for(const el of [btn,head])el.classList.toggle('filtered',n!==values.length)
+  btn.setAttribute('aria-label','筛选'+title+'，'+btn.textContent)
+ }
+ function position(){
+  if(!menu.matches(':popover-open'))return
+  const r=trigger.getBoundingClientRect()
+  menu.style.left=Math.max(6,Math.min(r.left,innerWidth-menu.offsetWidth-6))+'px'
+  menu.style.top=r.bottom+6+'px'
+  menu.style.maxHeight=Math.max(60,innerHeight-r.bottom-14)+'px'
+ }
+ menu.onbeforetoggle=e=>{if(e.newState==='open'){menu.style.visibility='hidden';requestAnimationFrame(()=>{position();menu.style.visibility='visible'})}}
+ window.addEventListener('resize',position)
+ window.addEventListener('scroll',position);document.querySelector('.scroll').addEventListener('scroll',position)
+ sync()
+ return {chosen,reset(){values.forEach(v=>chosen.add(v));sync()}}
+}
+const owners=filterMenu('owner','需求方',parties),statuses=filterMenu('status','状态',stages)
 id('party').innerHTML=opts(parties)
 id('stage').innerHTML=opts(stages)
 const key='workdesk.v1',presets=[['#ec4786','#88cf62'],['#7461f6','#ff936a'],['#ff92bf','#64adf9'],['#175a83','#ffca70']],presetNames=['玫粉配绿','紫配橙','粉配蓝','深海蓝配暖杏黄']
@@ -167,6 +257,75 @@ id('when').onclick=()=>{
  id('today').onclick=()=>jump(new Date());id('go').onclick=()=>{if(id('pick').value&&id('pick').reportValidity())jump(parse(id('pick').value))}
 }
 let sortKey='',direction=1
+const orderKey='workdesk.stageOrder',orderMenu=id('statusMenu')
+const savedOrder=(localStorage.getItem(orderKey)||'').split(',')
+const stageOrder=[...new Set([...savedOrder,...stages].filter(s=>stages.includes(s)&&s!=='已完成')),'已完成']
+const orderMode=document.createElement('button')
+orderMode.id='orderMode'
+orderMenu.prepend(orderMode)
+function useOrder(){
+ sortKey=''
+ document.querySelectorAll('.sort').forEach(b=>b.parentElement.setAttribute('aria-sort','none'))
+ refresh()
+}
+orderMode.onclick=useOrder
+const rowsByStage=new Map()
+for(const label of [...orderMenu.querySelectorAll('label')].slice(1)){
+ const stage=label.textContent,row=document.createElement('div')
+ row.className='orderRow'
+ row.append(label)
+ rowsByStage.set(stage,row)
+ if(stage==='已完成'){
+  const note=document.createElement('small')
+  note.textContent='固定置底';row.append(note)
+  continue
+ }
+ const grip=document.createElement('button')
+ grip.title='拖动调整'+stage+'顺序，也可用上下方向键'
+ grip.setAttribute('aria-label',grip.title)
+ grip.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
+ row.append(grip)
+ function reorder(target){
+  const from=stageOrder.indexOf(stage)
+  if(target<0||target>=stageOrder.length-1||target===from)return
+  stageOrder.splice(from,1);stageOrder.splice(target,0,stage)
+  drawOrder();useOrder();grip.focus({preventScroll:true})
+  try{localStorage.setItem(orderKey,stageOrder.join(','))}catch{alert('排序已生效，但浏览器未能保存偏好。')}
+ }
+ grip.onkeydown=e=>{
+  if(!['ArrowUp','ArrowDown'].includes(e.key))return
+  e.preventDefault();reorder(stageOrder.indexOf(stage)+(e.key==='ArrowUp'?-1:1))
+ }
+ grip.onpointerdown=e=>{
+  if(e.button!==0||!e.isPrimary)return
+  e.preventDefault()
+  grip.setPointerCapture(e.pointerId)
+  const start=e.clientY,from=stageOrder.indexOf(stage),step=row.offsetHeight
+  const rows=stageOrder.slice(0,-1).map(s=>rowsByStage.get(s))
+  let dest=from
+  row.classList.add('moving')
+  grip.onpointermove=ev=>{
+   const dy=Math.max(-from*step,Math.min((rows.length-1-from)*step,ev.clientY-start))
+   dest=from+Math.round(dy/step)
+   rows.forEach((r,i)=>r.style.transform='translateY('+(i===from?dy:i>from&&i<=dest?-step:i<from&&i>=dest?step:0)+'px)')
+  }
+  function finish(ev){
+   grip.onpointermove=grip.onpointerup=grip.onlostpointercapture=null
+   rows.forEach(r=>r.style.transform='')
+   row.classList.remove('moving')
+   if(ev.type==='pointerup')reorder(dest)
+  }
+  grip.onpointerup=grip.onlostpointercapture=finish
+ }
+}
+function drawOrder(){
+ stageOrder.forEach((stage,i)=>{
+  const row=rowsByStage.get(stage)
+  orderMenu.append(row)
+
+ })
+}
+drawOrder()
 document.querySelectorAll('.sort').forEach(el=>el.onclick=()=>{
  const key=el.dataset.sort
  direction=sortKey===key?-direction:1
@@ -175,8 +334,8 @@ document.querySelectorAll('.sort').forEach(el=>el.onclick=()=>{
  refresh()
 })
 function refresh(){page=1;render()}
-function clearFilters(){id('query').value='';id('owner').selectedIndex=id('status').selectedIndex=0;mode=0;date=new Date();refresh()}
-for(const s of ['query','owner','status'])id(s).oninput=refresh
+function clearFilters(){id('query').value='';owners.reset();statuses.reset();mode=0;date=new Date();refresh()}
+id('query').oninput=refresh
 const dot=c=>`<i class="dot" style="--c:${c}"></i>`
 function render(){
  let [a,b]=range(),last=new Date(b);last.setDate(last.getDate()-1)
@@ -184,7 +343,7 @@ function render(){
  id('period').hidden=!mode
  id('when').innerHTML=icon('cal')+['',a.getFullYear()+'年',a.getFullYear()+'年'+(a.getMonth()+1)+'月',iso(a)+' 至 '+iso(last).slice(a.getFullYear()===last.getFullYear()?5:0)][mode]
  let list=db.items.filter(x=>!mode||(parse(x.start)>=a&&parse(x.start)<b)),n=list.length
- let counts=stages.map(s=>list.filter(x=>x.stage===s).length),done=counts[4],pct=n?Math.round(done/n*100):0
+ let counts=stages.map(s=>list.filter(x=>x.stage===s).length),done=counts[stages.indexOf('已完成')],pct=n?Math.round(done/n*100):0
  id('total').textContent=n
  const byParty=parties.map(s=>list.filter(x=>x.party===s).length)
  const portion=n?byParty[0]/n*100:0
@@ -201,8 +360,12 @@ function render(){
  id('split').innerHTML=parties.map((s,i)=>'<span>'+dot(partyColors[i])+'<small>'+s+'</small> <b>'+byParty[i]+'</b></span>').join('')
  id('completion').innerHTML=`<div class="ring" style="--pct:${pct}%"><b>${pct}%</b></div><div class="counts"><small>${dot(partyColors[0])}已完成</small><b>${done}</b><small>${dot('#c9cbdb')}未完成</small><b>${n-done}</b></div>`
  id('bars').innerHTML=counts.map((v,i)=>`<span>${stages[i]}</span><div class="track"><div style="width:${v/(n||1)*100}%;--c:${colors[i]}"></div></div><b>${v}</b>`).join('')
- view=list.filter(x=>(!id('owner').selectedIndex||x.party===id('owner').value)&&(!id('status').selectedIndex||x.stage===id('status').value)&&x.name.toLowerCase().includes(id('query').value.trim().toLowerCase()))
- if(sortKey)view.sort((x,y)=>{
+ view=list.filter(x=>owners.chosen.has(x.party)&&statuses.chosen.has(x.stage)&&x.name.toLowerCase().includes(id('query').value.trim().toLowerCase()))
+ orderMode.textContent=sortKey?'切换为按状态排序':'拖动右侧三横杠调整顺序'
+ view.sort((x,y)=>{
+ const completed=Number(x.stage==='已完成')-Number(y.stage==='已完成')
+ if(completed)return completed
+ if(!sortKey)return stageOrder.indexOf(x.stage)-stageOrder.indexOf(y.stage)
  const a=x[sortKey],b=y[sortKey]
  if(!a||!b)return Number(!a)-Number(!b)
  return direction*(parse(a)-parse(b))
@@ -211,13 +374,13 @@ function render(){
  id('amount').textContent='共 '+view.length+' 项'
  const body=$('tbody');body.replaceChildren()
  view.slice(page*10-10,page*10).forEach(x=>{
- let tr=body.insertRow()
- tr.innerHTML=`<td><div class="name"><i class="tile" style="color:${partyColors[parties.indexOf(x.party)]};background:color-mix(in srgb,currentColor 12%,white)">${icon('folder')}</i><span></span></div></td><td>${x.party}</td><td><select aria-label="修改需求状态" class="pill" style="--c:${colors[stages.indexOf(x.stage)]}">${opts(stages,x.stage)}</select></td><td>${x.start}</td><td>${x.end||'—'}</td><td><button class="icon" title="编辑项目">${icon('edit')}</button></td>`
+ let tr=body.insertRow();tr.classList.toggle('finished',x.stage==='已完成')
+ tr.innerHTML=`<td><div class="name"><i class="projectDot" style="background:${colors[stages.indexOf(x.stage)]}"></i><span></span></div></td><td>${x.party}</td><td><select aria-label="修改需求状态" class="pill" style="--c:${colors[stages.indexOf(x.stage)]}">${opts(stages,x.stage)}</select></td><td>${x.start}</td><td>${x.end||'—'}</td><td><button class="icon" title="编辑项目">${icon('edit')}</button></td>`
  tr.querySelector('span').textContent=x.name
  tr.querySelector('button').onclick=()=>edit(x)
  tr.querySelector('select').onchange=e=>{
  let stage=e.target.value,end=x.end
- if(stage===stages[4]&&!end){if(x.start>iso(new Date())){render();edit(x);id('stage').value=stage;return}end=iso(new Date())}
+ if(stage==='已完成'&&!end){if(x.start>iso(new Date())){render();edit(x);id('stage').value=stage;return}end=iso(new Date())}
  if(!save(db.items.map(t=>t===x?{...x,stage,end}:t)))render()
  }
  })
@@ -241,8 +404,8 @@ id('form').onsubmit=e=>{
  e.preventDefault()
  let x={name:id('project').value.trim(),party:id('party').value,stage:id('stage').value,start:id('start').value,end:id('end').value}
  if(!x.name)return alert('请输入项目名')
- if(x.stage===stages[4]&&!x.end){x.end=iso(new Date());if(x.end<x.start)return alert('请选择完成时间')}
- if(save([x,...db.items.filter(t=>t!==editing)])){id('editor').close();if(!view.includes(x))clearFilters();else refresh()}
+ if(x.stage==='已完成'&&!x.end){x.end=iso(new Date());if(x.end<x.start)return alert('请选择完成时间')}
+ if(save([x,...db.items.filter(t=>t!==editing)])){id('editor').close();if(!owners.chosen.has(x.party)||!statuses.chosen.has(x.stage))refresh();else if(!view.includes(x)){id('query').value='';mode=0;refresh()}else refresh()}
 }
 id('remove').onclick=()=>{if(confirm('确定删除「'+editing.name+'」？')&&save(db.items.filter(t=>t!==editing)))id('editor').close()}
 id('theme').onclick=()=>{
@@ -312,6 +475,12 @@ document.addEventListener('click',e=>{if(e.target.matches('input[type=date]')){e
 document.addEventListener('keydown',e=>{if(e.target.matches('input[type=date]')&&(e.key==='Enter'||e.key===' '||e.key==='F4'||(e.altKey&&e.key==='ArrowDown'))){e.preventDefault();calendarFor(e.target);cal.querySelector('.chosen,.now:not(:disabled),.days button:not(:disabled)')?.focus()}})
 window.addEventListener('resize',()=>{if(cal.matches(':popover-open'))cal.hidePopover()})
 </script></body></html>
+
+
+
+
+
+
 
 
 
