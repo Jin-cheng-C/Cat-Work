@@ -146,7 +146,7 @@ tbody tr.finished{background:#87889a07;color:#747789}
 <article><div class="line"><i class="symbol" data-i="check"></i><h3>需求完成率</h3></div><div id="completion" class="row"></div></article>
 <article><div class="line"><i class="symbol" data-i="chart"></i><h3>状态分布</h3></div><div id="bars"></div></article></div>
 <section><div class="row toolbar"><div class="line"><h2>项目列表</h2><small id="amount"></small></div><div class="tools"><div class="search" data-i="search"><input type="search" id="query" placeholder="搜索项目名" aria-label="搜索项目名"></div><button class="filter" id="owner" popovertarget="ownerMenu"></button><div class="choices" popover id="ownerMenu"></div><button class="filter" id="status" popovertarget="statusMenu"></button><div class="choices" popover id="statusMenu"></div><button class="primary" id="add" data-i="plus">新建项目</button></div></div>
-<div class="scroll"><table><thead><tr><th>项目名</th><th><button class="filter columnFilter" id="ownerHead" popovertarget="ownerMenu">需求方</button></th><th><button class="filter columnFilter" id="statusHead" popovertarget="statusMenu">需求状态</button></th><th aria-sort="none"><button class="sort" data-sort="start">开始时间<svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M2 8L8 1L14 8Z"/><path d="M2 10L8 17L14 10Z"/></svg></button></th><th aria-sort="none"><button class="sort" data-sort="end">完成时间<svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M2 8L8 1L14 8Z"/><path d="M2 10L8 17L14 10Z"/></svg></button></th><th>操作</th></tr></thead><tbody></tbody></table></div><div class="empty" id="empty"></div><footer><span>按完成时间统计，未填时按开始时间 · 保存在本机浏览器</span><div class="line" id="pager"></div></footer></section>
+<div class="scroll"><table><thead><tr><th>项目名</th><th><button class="filter columnFilter" id="ownerHead" popovertarget="ownerMenu">需求方</button></th><th><button class="filter columnFilter" id="statusHead" popovertarget="statusMenu">需求状态</button></th><th aria-sort="none"><button class="sort" data-sort="start">开始时间<svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M2 8L8 1L14 8Z"/><path d="M2 10L8 17L14 10Z"/></svg></button></th><th aria-sort="none"><button class="sort" data-sort="end">完成时间<svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M2 8L8 1L14 8Z"/><path d="M2 10L8 17L14 10Z"/></svg></button></th><th>操作</th></tr></thead><tbody></tbody></table></div><div class="empty" id="empty"></div><footer><span id="scopeNote"></span><div class="line" id="pager"></div></footer></section>
 </main>
 <dialog id="editor"><form id="form"><h2 id="heading"></h2><label>项目名<input id="project" required maxlength="150" placeholder="输入项目名称"></label><div class="pair"><label>需求方<select id="party"></select></label><label>需求状态<select id="stage"></select></label></div><div class="pair" style="margin-top:17px"><label>开始时间<input type="date" required id="start"></label><label>完成时间<input type="date" id="end"></label></div><div class="actions"><button type="button" id="remove" class="danger">删除项目</button><button type="button" data-close>取消</button><button class="primary">保存项目</button></div></form></dialog>
 <dialog id="popup"><div class="row"><h2 id="title"></h2><button class="icon" data-close data-i="close" title="关闭"></button></div><div id="content"></div></dialog>
@@ -229,6 +229,23 @@ function save(items,theme=db.theme){
  db=next;paint(theme);render();return true
 }
 const pad=n=>String(n).padStart(2,'0'),iso=d=>[String(d.getFullYear()).padStart(4,'0'),pad(d.getMonth()+1),pad(d.getDate())].join('-'),parse=s=>new Date(s+'T12:00:00')
+function currentMonday(){
+ const d=parse(iso(new Date()))
+ d.setDate(d.getDate()-(d.getDay()+6)%7)
+ return d
+}
+let lastMonday=currentMonday()
+function checkWeek(){
+ const next=currentMonday()
+ if(+next===+lastMonday)return
+ const following=iso(date)>=iso(lastMonday)&&iso(date)<iso(next)
+ lastMonday=next
+ if(following)date=new Date()
+ if(mode===3)refresh()
+}
+window.addEventListener('focus',checkWeek)
+document.addEventListener('visibilitychange',checkWeek)
+setInterval(checkWeek,30000)
 function range(){
  let a=parse(iso(date)),b
  if(mode===1)a.setMonth(0,1)
@@ -342,7 +359,18 @@ function render(){
  modes.forEach((el,i)=>el.classList.toggle('active',i===mode))
  id('period').hidden=!mode
  id('when').innerHTML=icon('cal')+['',a.getFullYear()+'年',a.getFullYear()+'年'+(a.getMonth()+1)+'月',iso(a)+' 至 '+iso(last).slice(a.getFullYear()===last.getFullYear()?5:0),iso(a)][mode]
- let list=db.items.filter(x=>{if(!mode)return true;const day=parse(x.end||x.start);return day>=a&&day<b}),n=list.length
+ const week=currentMonday()
+ id('scopeNote').textContent=(mode===3?'未完成项目自动结转至本周，已完成项目按完成时间统计':'按完成时间统计，未填时按开始时间')+' · 保存在本机浏览器'
+ const list=db.items.filter(x=>{
+  if(!mode)return true
+  let day=parse(x.end||x.start)
+  if(mode===3&&x.stage!=='已完成'){
+   const start=parse(x.start)
+   day=start<week?week:start
+  }
+  return day>=a&&day<b
+ })
+ const n=list.length
  let counts=stages.map(s=>list.filter(x=>x.stage===s).length),done=counts[stages.indexOf('已完成')],pct=n?Math.round(done/n*100):0
  id('total').textContent=n
  const byParty=parties.map(s=>list.filter(x=>x.party===s).length)
@@ -475,6 +503,7 @@ document.addEventListener('click',e=>{if(e.target.matches('input[type=date]')){e
 document.addEventListener('keydown',e=>{if(e.target.matches('input[type=date]')&&(e.key==='Enter'||e.key===' '||e.key==='F4'||(e.altKey&&e.key==='ArrowDown'))){e.preventDefault();calendarFor(e.target);cal.querySelector('.chosen,.now:not(:disabled),.days button:not(:disabled)')?.focus()}})
 window.addEventListener('resize',()=>{if(cal.matches(':popover-open'))cal.hidePopover()})
 </script></body></html>
+
 
 
 
